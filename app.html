@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Climbing Quiz Game</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background-color: #f4f4f4;
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Climbing Quiz</h1>
+
+<p id="question"></p>
+
+<div id="choices"></div>
+
+<p id="result"></p>
+<p id="score"></p>
+
+<script>
+const questions = [
+  {
+    q: "Which climbing type uses no ropes?",
+    options: ["Bouldering", "Sport Climbing"],
+    answer: 0
+  },
+  {
+    q: "What is a common indoor climbing surface called?",
+    options: ["Wall", "Crag"],
+    answer: 0
+  },
+  {
+    q: "What gear is essential for rope climbing?",
+    options: ["Harness", "Helmet Only"],
+    answer: 0
+  },
+  {
+    q: "What do climbers clip into for protection in sport climbing?",
+    options: ["Quickdraws", "Rocks"],
+    answer: 0
+  },
+  {
+    q: "Which climbing style is done outdoors on natural rock?",
+    options: ["Outdoor climbing", "Gym climbing"],
+    answer: 0
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+  document.getElementById("result").innerHTML = "";
+
+  if (currentQuestion >= questions.length) {
+    document.getElementById("question").innerHTML = "Quiz Complete!";
+    document.getElementById("choices").innerHTML = "";
+    document.getElementById("score").innerHTML = 
+      "Final Score: " + score + " / " + questions.length;
+    return;
+  }
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("question").innerHTML = q.q;
+
+  let html = "";
+  q.options.forEach((option, index) => {
+    html += `<button onclick="checkAnswer(${index})">${option}</button><br><br>`;
+  });
+
+  document.getElementById("choices").innerHTML = html;
+}
+
+function checkAnswer(selected) {
+  const correct = questions[currentQuestion].answer;
+
+  if (selected === correct) {
+    document.getElementById("result").innerHTML = "Correct!";
+    score++;
+  } else {
+    document.getElementById("result").innerHTML = "Wrong!";
+  }
+
+  currentQuestion++;
+
+  setTimeout(loadQuestion, 1000);
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
